@@ -76,7 +76,8 @@ hugo --gc --minify
 | `data/education.yaml` | 学歴 |
 | `data/publications.yaml` | 論文 |
 | `data/awards.yaml` | 受賞 |
-| `data/talks.yaml` | 講演・口頭発表等 |
+| `data/talks.yaml` | 登壇・口頭発表等 |
+| `data/news.yaml` | News（基本情報の上の告知欄。目次には出ない） |
 
 補足:
 
@@ -92,6 +93,9 @@ hugo --gc --minify
     - GO, inc. AI技術開発部
     - MicroAd, inc.
   ```
+- `news.yaml` は `date` と `text`（Markdown リンク可）を書く。`date` から 2 ヶ月が
+  過ぎた項目は表示されない。ビルド時に除外し、ビルド後に期限が切れた分は
+  `assets/js/news.js` が閲覧時に隠す。表示する項目がなければ欄ごと消える。
 - データが空のセクションは目次ごと自動的に非表示になる。
 
 ### 記事ページ → `content/`

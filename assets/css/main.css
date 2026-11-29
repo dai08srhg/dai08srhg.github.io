@@ -401,6 +401,46 @@ img {
 }
 
 /* --------------------------------------------------------------------------
+   News — 基本情報の上に置く小さな告知欄。目次には載せない。
+   -------------------------------------------------------------------------- */
+.news {
+  margin-bottom: 32px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.news__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news__item {
+  display: flex;
+  gap: 0 12px;
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+.news__date {
+  flex: none;
+  padding-top: .1rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.news__text {
+  color: var(--ink-3);
+}
+
+.news__text p {
+  display: inline;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
    Sections
    -------------------------------------------------------------------------- */
 .section {

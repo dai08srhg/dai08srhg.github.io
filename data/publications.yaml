@@ -24,7 +24,7 @@
     - Ichiro Takeuchi
   venue: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
   year: 2020
-  kind: 査読付き論文
+  kind: 査読付き学会
   url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Hashimoto_Multi-scale_Domain-adversarial_Multiple-instance_CNN_for_Cancer_Subtype_Classification_with_Unannotated_CVPR_2020_paper.pdf
 
 - title: ドメイン敵対的マルチインスタンス学習を用いた悪性リンパ腫のサブタイプ分類

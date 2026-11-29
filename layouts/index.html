@@ -5,6 +5,12 @@
 {{- $publications := hugo.Data.publications -}}
 {{- $awards := hugo.Data.awards -}}
 {{- $talks := hugo.Data.talks -}}
+
+{{/* News: date から 2 ヶ月以内のものだけ出す。ビルド後に期限が切れた分は
+     news.js が閲覧時に隠す。目次には載せない。 */}}
+{{- $newsCutoff := now.AddDate 0 -2 0 -}}
+{{- $news := slice -}}
+{{- range hugo.Data.news }}{{ if (time.AsTime .date).After $newsCutoff }}{{ $news = $news | append . }}{{ end }}{{ end -}}
 {{- $tech := site.GetPage "/tech" -}}
 {{- $affiliations := partial "affiliations.html" $p.affiliation -}}
 
@@ -17,7 +23,7 @@
 {{- if $education }}{{ $sections = $sections | append (dict "id" "education" "title" "学歴") }}{{ end -}}
 {{- if $publications }}{{ $sections = $sections | append (dict "id" "publications" "title" "論文") }}{{ end -}}
 {{- if $awards }}{{ $sections = $sections | append (dict "id" "awards" "title" "受賞") }}{{ end -}}
-{{- if $talks }}{{ $sections = $sections | append (dict "id" "talks" "title" "講演・口頭発表等") }}{{ end -}}
+{{- if $talks }}{{ $sections = $sections | append (dict "id" "talks" "title" "登壇・口頭発表等") }}{{ end -}}
 {{- $sections = $sections | append (dict "id" "repositories" "title" "リポジトリ") -}}
 {{- if and $tech $tech.Pages }}{{ $sections = $sections | append (dict "id" "writing" "title" "技術記事") }}{{ end -}}
 
@@ -59,6 +65,20 @@
 	</nav>
 
 	<main class="sections" id="main">
+
+		{{- with $news }}
+		<aside class="news" aria-label="News">
+			<ul class="news__list">
+				{{- range . }}
+				{{- $d := time.AsTime .date }}
+				<li class="news__item" data-date="{{ $d.Format "2006-01-02" }}">
+					<time class="news__date" datetime="{{ $d.Format "2006-01-02" }}">{{ $d.Format "2006.01.02" }}</time>
+					<span class="news__text">{{ .text | markdownify }}</span>
+				</li>
+				{{- end }}
+			</ul>
+		</aside>
+		{{- end }}
 
 		{{- if or $p.intro $affiliations }}
 		<section class="section" id="about">
@@ -201,7 +221,7 @@
 
 		{{- with $talks }}
 		<section class="section" id="talks">
-			<h2 class="section__title">講演・口頭発表等</h2>
+			<h2 class="section__title">登壇・口頭発表等</h2>
 			<ul class="entries">
 				{{- range . }}
 				<li class="entry">
@@ -245,4 +265,5 @@
 {{ partial "script.html" "job-duration.js" }}
 {{ partial "script.html" "github-repos.js" }}
 {{ partial "script.html" "toc.js" }}
+{{ partial "script.html" "news.js" }}
 {{ end }}

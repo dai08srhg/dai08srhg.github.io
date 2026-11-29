@@ -1,0 +1,6 @@
+# News。新しい順に並べる。
+# date から 2 ヶ月が過ぎた項目は自動的に表示されなくなる（ビルド時と閲覧時の両方で判定）。
+# text は Markdown のリンク [文言](URL) が使える。
+
+- date: 2026-10-29
+  text: 勉強会の資料「[In-Context Learning再入門](https://speakerdeck.com/dai08srhg/icl-gradient-descent)」を公開しました
