@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",function(){const t=document.querySelector(".news");if(!t)return;const e=new Date;e.setMonth(e.getMonth()-2),e.setHours(0,0,0,0);let n=0;t.querySelectorAll(".news__item").forEach(function(t){const[s,o,i]=t.dataset.date.split("-").map(Number);new Date(s,o-1,i)<=e?t.remove():n++}),n===0&&t.remove()})
