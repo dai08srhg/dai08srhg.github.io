@@ -29,13 +29,13 @@ self_names:
 # キーワード。label ごとのグループに分けて表示される。
 # グループを増やしたいときはこの形式で追記する。
 keywords:
-  - label: 領域
+  - label: Domain
     items:
-      - Computer Vision
       - Machine Learning
+      - Computer Vision
       - Online Advertising
       - Transportation and Mobility
-  - label: Skill Set
+  - label: Technical Skills
     items:
       - Python
       - Golang
@@ -50,9 +50,6 @@ links:
   - name: GitHub
     handle: dai08srhg
     url: https://github.com/dai08srhg
-  # - name: Qiita
-  #   handle: dai08srhg
-  #   url: https://qiita.com/dai08srhg
   - name: LinkedIn
     handle: fukushima-ab
     url: https://linkedin.com/in/fukushima-ab

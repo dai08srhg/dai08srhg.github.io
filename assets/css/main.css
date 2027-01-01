@@ -320,14 +320,16 @@ img {
 
 .profile__link {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: .5em;
   padding: .2rem .65rem;
   font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
   background: var(--bg);
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .profile__link:hover {
@@ -335,14 +337,19 @@ img {
   border-color: var(--accent);
 }
 
-.profile__link-name {
-  font-weight: 600;
-}
-
 .profile__link-handle {
   font-family: var(--mono);
-  font-size: .72rem;
-  color: var(--ink-3);
+  font-size: .75rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.brand-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
 /* --------------------------------------------------------------------------
@@ -695,6 +702,7 @@ img {
   margin: 0;
   padding-top: .2rem;
   font-size: .82rem;
+  line-height: 1.5;
   color: var(--ink-3);
 }
 
@@ -714,9 +722,10 @@ img {
 .tags__item {
   padding: .15rem .65rem;
   font-size: .82rem;
+  line-height: 1.5;
   color: var(--ink-2);
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* Repository cards ------------------------------------------------------- */
@@ -1278,6 +1287,11 @@ img {
 }
 
 @media (max-width: 680px) {
+  .profile__links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .wrap {
     padding: 0 16px;
   }

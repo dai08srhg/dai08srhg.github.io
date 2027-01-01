@@ -41,10 +41,12 @@
 			{{- with $p.links }}
 			<ul class="profile__links">
 				{{- range . }}
+				{{- $label := .name }}
+				{{- with .handle }}{{ $label = printf "%s: %s" $label . }}{{ end }}
 				<li>
-					<a class="profile__link" href="{{ .url }}" rel="me noopener noreferrer" target="_blank">
-						<span class="profile__link-name">{{ .name }}</span>
-						{{- with .handle }}<span class="profile__link-handle">{{ . }}</span>{{ end }}
+					<a class="profile__link" href="{{ .url }}" title="{{ $label }}" aria-label="{{ $label }}" rel="me noopener noreferrer" target="_blank">
+						{{- with partial "brand-icon.html" .name }}{{ . }}{{ else }}<span>{{ .name }}</span>{{ end }}
+						{{- with .handle }}<span class="profile__link-handle">{{ . }}</span>{{ end -}}
 					</a>
 				</li>
 				{{- end }}
