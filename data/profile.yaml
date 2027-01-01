@@ -15,10 +15,10 @@ degree: 修士 (工学)
 birth: 1995-07-13
 
 intro: |
-  猫好きなデータサイエンティストです。 統計学・機械学習全般に興味があります。
-
   I'm a Machine Learning Engineer passionate about solving real-world problems through data and technology. 
-  Currently, I'm working at GO Inc., developing algorithms to improve mobility services. 🐈
+  Currently, I'm working at GO Inc., developing algorithms to improve mobility services. 
+
+  猫好きなデータサイエンティストです。 統計学・機械学習全般に興味があります。🐈
 
 
 # 論文の著者名のうち、この名前に一致したものを太字にする
@@ -31,11 +31,10 @@ self_names:
 keywords:
   - label: 領域
     items:
-      - コンピュータビジョン
-      - MI
-      - アドテク
-      - 機械学習
-      - ベイズ最適化
+      - Computer Vision
+      - Machine Learning
+      - Online Advertising
+      - Transportation and Mobility
   - label: Skill Set
     items:
       - Python
